@@ -1,0 +1,47 @@
+{
+  "name": "trx-syntax-highlighting",
+  "displayName": "TRX Syntax Highlighting",
+  "description": "Syntax highlighting support for .trx files used in Trivx AI platform.",
+  "version": "1.0.0",
+  "publisher": "trivx",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "trx",
+    "trivx",
+    "devops",
+    "infrastructure",
+    "yaml"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trivx/trx"
+  },
+  "icon": "icon.png",
+  "contributes": {
+    "languages": [
+      {
+        "id": "trx",
+        "aliases": [
+          "TRX",
+          "trx"
+        ],
+        "extensions": [
+          ".trx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "trx",
+        "scopeName": "source.trx",
+        "path": "./syntaxes/trx.tmLanguage.json"
+      }
+    ]
+  }
+}

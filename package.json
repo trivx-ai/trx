@@ -1,0 +1,28 @@
+{
+  "name": "trx-parser",
+  "version": "1.0.0",
+  "description": "TRX (.trx) parser + validator for Trivx platform",
+  "main": "dist/cli.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "dev": "ts-node src/cli.ts",
+    "lint": "eslint . --ext .ts",
+    "start": "node dist/cli.js"
+  },
+  "bin": {
+    "trx-parser": "./dist/cli.js"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.5",
+    "@types/node": "^18.16.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^4.9.5"
+  },
+  "keywords": ["trx", "trivx", "devops", "infrastructure", "parser", "yaml"],
+  "author": "Trivx",
+  "license": "MIT"
+}

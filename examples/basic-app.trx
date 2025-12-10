@@ -1,0 +1,52 @@
+version: 1.0.0
+
+metadata:
+  owner: trivx-team
+  project: basic-demo
+
+app:
+  name: basic-web-app
+  framework: express
+  runtime: node
+  language: javascript
+  entrypoint: node server.js
+  ports: [3000]
+
+infra:
+  provider: aws
+  region: us-east-1
+  runtime: docker
+  replicas: 2
+  autoscaling: true
+
+pipeline:
+  build:
+    command: npm install && npm run build
+  test:
+    command: npm test
+  deploy:
+    strategy: rolling
+    trigger: on-merge
+    environments: [staging, production]
+
+env:
+  variables:
+    NODE_ENV: production
+    PORT: 3000
+  secrets:
+    - DATABASE_URL
+    - API_KEY
+
+monitoring:
+  logs: true
+  metrics: true
+  alerts:
+    - type: error-rate
+      threshold: 5%
+    - type: response-time
+      threshold: 500ms
+
+self_heal:
+  on-failure:
+    retry: 3
+    restart: true

@@ -1,0 +1,314 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TRX Schema",
+  "type": "object",
+  "required": [
+    "version",
+    "app",
+    "infra",
+    "pipeline"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "TRX specification version"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "framework": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "type": "string"
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "infra": {
+      "type": "object",
+      "required": [
+        "provider",
+        "runtime"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "gcp",
+            "azure",
+            "custom"
+          ]
+        },
+        "region": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string",
+          "enum": [
+            "docker",
+            "container",
+            "serverless",
+            "vm"
+          ]
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "autoscaling": {
+          "type": "boolean"
+        },
+        "cluster": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "autoscaling": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "container_registry": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pipeline": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        },
+        "test": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "deploy": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "rolling",
+                "blue-green",
+                "canary"
+              ]
+            },
+            "trigger": {
+              "type": "string",
+              "enum": [
+                "on-push",
+                "on-merge",
+                "manual"
+              ]
+            },
+            "environments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "env": {
+      "type": "object",
+      "properties": {
+        "variables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "monitoring": {
+      "type": "object",
+      "properties": {
+        "logs": {
+          "type": "boolean"
+        },
+        "metrics": {
+          "type": "boolean"
+        },
+        "alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "threshold"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "self_heal": {
+      "type": "object",
+      "properties": {
+        "on-failure": {
+          "type": "object",
+          "properties": {
+            "retry": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "restart": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "on-oom": {
+          "type": "object",
+          "properties": {
+            "scale": {
+              "type": "string",
+              "pattern": "^\\+\\d+$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "on-high-latency": {
+          "type": "object",
+          "properties": {
+            "scale": {
+              "type": "string",
+              "pattern": "^\\+\\d+$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai": {
+      "type": "object",
+      "properties": {
+        "optimize_pipeline": {
+          "type": "boolean"
+        },
+        "detect_vulnerabilities": {
+          "type": "boolean"
+        },
+        "suggest_improvements": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sre": {
+      "type": "object",
+      "properties": {
+        "error_budget": {
+          "type": "string"
+        },
+        "availability_target": {
+          "type": "string"
+        },
+        "incident_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "event",
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

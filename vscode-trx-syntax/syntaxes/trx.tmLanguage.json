@@ -1,0 +1,124 @@
+{
+  "scopeName": "source.trx",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.trx"
+    },
+    {
+      "match": "^(\\s*)([A-Za-z_][A-Za-z0-9_]*)(:)\\s*$",
+      "captures": {
+        "2": {
+          "name": "entity.name.section.trx"
+        }
+      }
+    },
+    {
+      "match": "^(\\s*)([A-Za-z_][A-Za-z0-9_]*)(:)\\s+(.+)$",
+      "captures": {
+        "2": {
+          "name": "variable.other.property.trx"
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^(\\s*)(-)\\s+(.+)$",
+      "captures": {
+        "2": {
+          "name": "keyword.operator.list.trx"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "\\b(version|app|infra|pipeline|env|monitoring|self_heal|ai|sre|metadata)\\b",
+      "name": "keyword.control.trx"
+    },
+    {
+      "match": "\\b(provider|region|runtime|replicas|autoscaling|strategy|trigger|build|test|deploy|variables|secrets|logs|metrics|alerts|on-failure|on-oom|on-high-latency)\\b",
+      "name": "support.function.trx"
+    },
+    {
+      "match": "\\b(aws|gcp|azure|custom|docker|container|serverless|vm|rolling|blue-green|canary|on-push|on-merge|manual)\\b",
+      "name": "support.constant.provider.trx"
+    },
+    {
+      "match": "\\b(node|python|express|nextjs|fastapi|flask|django|react|vue|angular)\\b",
+      "name": "support.type.framework.trx"
+    }
+  ],
+  "repository": {
+    "value": {
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#array"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "match": "\"[^\"]*\"",
+          "name": "string.quoted.double.trx"
+        },
+        {
+          "match": "'[^']*'",
+          "name": "string.quoted.single.trx"
+        },
+        {
+          "match": "[^\\s#\\[\\]{}:,]+",
+          "name": "string.unquoted.trx"
+        }
+      ]
+    },
+    "boolean": {
+      "match": "\\b(true|false)\\b",
+      "name": "constant.language.boolean.trx"
+    },
+    "number": {
+      "match": "\\b[0-9]+(\\.?[0-9]+)?\\b",
+      "name": "constant.numeric.trx"
+    },
+    "array": {
+      "begin": "\\[",
+      "end": "\\]",
+      "name": "meta.array.trx",
+      "patterns": [
+        {
+          "include": "#value"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.trx"
+        }
+      ]
+    }
+  },
+  "fileTypes": [
+    "trx"
+  ],
+  "name": "TRX",
+  "uuid": "e3ca3e0e-73b4-11ee-b962-0242ac120002"
+}
